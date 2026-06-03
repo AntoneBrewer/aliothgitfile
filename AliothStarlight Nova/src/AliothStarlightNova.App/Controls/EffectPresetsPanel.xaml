@@ -1,0 +1,53 @@
+<UserControl
+    x:Class="AliothStarlightNova.App.Controls.EffectPresetsPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls">
+
+    <StackPanel Spacing="8">
+        <TextBlock Text="Effect Preset"
+                   Style="{StaticResource BodyStrongTextBlockStyle}"/>
+
+        <muxc:InfoBar x:Name="UnsupportedBar"
+                      Title="Selected device does not support effects."
+                      Severity="Warning"
+                      IsOpen="False" IsClosable="False"/>
+
+        <GridView x:Name="EffectsGrid"
+                  SelectionMode="Single"
+                  SelectionChanged="EffectsGrid_SelectionChanged">
+            <GridView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <ItemsWrapGrid Orientation="Horizontal" MaximumRowsOrColumns="3"/>
+                </ItemsPanelTemplate>
+            </GridView.ItemsPanel>
+            <GridView.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="10,8"
+                            Width="100">
+                        <StackPanel Spacing="4" HorizontalAlignment="Center">
+                            <FontIcon Glyph="{Binding Glyph}"
+                                      FontSize="18"
+                                      HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding Name}"
+                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                       TextAlignment="Center"
+                                       TextWrapping="WrapWholeWords"/>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </GridView.ItemTemplate>
+        </GridView>
+
+        <!-- Speed control (shown only for animated effects) -->
+        <StackPanel x:Name="SpeedPanel" Visibility="Collapsed" Spacing="4">
+            <TextBlock Text="Speed" Style="{StaticResource BodyTextBlockStyle}"/>
+            <Slider x:Name="SpeedSlider"
+                    ValueChanged="SpeedSlider_ValueChanged"/>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,22 @@
+<Application
+    x:Class="AliothStarlightNova.App.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="using:AliothStarlightNova.App.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls"/>
+                <ResourceDictionary Source="ms-appx:///Styles/Colors.xaml"/>
+                <ResourceDictionary Source="ms-appx:///Styles/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibility"/>
+            <converters:BoolToVisibilityConverter x:Key="BoolToInverseVisible" Inverse="True"/>
+            <converters:BoolInverseConverter x:Key="BoolInverse"/>
+            <converters:StatusToColorConverter x:Key="StatusToColor"/>
+            <converters:ZeroToVisibilityConverter x:Key="ZeroToVisible" Inverse="True"/>
+            <converters:ZeroToVisibilityConverter x:Key="ZeroToCollapsed"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

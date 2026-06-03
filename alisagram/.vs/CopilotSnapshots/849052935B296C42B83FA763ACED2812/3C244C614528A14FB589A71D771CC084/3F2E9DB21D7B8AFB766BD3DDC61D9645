@@ -1,0 +1,86 @@
+﻿using System.Runtime.InteropServices;
+using AlisaGram.Services;
+using Microsoft.UI.Xaml.Media.Imaging;
+
+namespace AlisaGram.Views
+{
+    public partial class MainPage : Page
+    {
+        private readonly MetaInstagramClient metaClient = new();
+        private int likes = 146;
+        private int comments = 12;
+
+        public MainPage()
+        {
+            this.InitializeComponent();
+        }
+
+        private async void OnLoadMetaClicked(object sender, RoutedEventArgs e)
+        {
+            var token = Environment.GetEnvironmentVariable("META_INSTAGRAM_ACCESS_TOKEN");
+            if (string.IsNullOrWhiteSpace(token))
+            {
+                txtStatus.Severity = InfoBarSeverity.Warning;
+                txtStatus.Message = "Missing META_INSTAGRAM_ACCESS_TOKEN environment variable.";
+                return;
+            }
+
+            try
+            {
+                var media = await metaClient.GetLatestMediaAsync(token);
+                if (media is null)
+                {
+                    txtStatus.Severity = InfoBarSeverity.Warning;
+                    txtStatus.Message = "Meta API returned no media or request failed.";
+                    return;
+                }
+
+                txtHandle.Text = $"@{(string.IsNullOrWhiteSpace(media.Username) ? "instagram" : media.Username)}";
+
+                if (!string.IsNullOrWhiteSpace(media.Caption))
+                {
+                    txtCaption.Text = media.Caption;
+                }
+
+                var imageUrl = !string.IsNullOrWhiteSpace(media.MediaUrl) ? media.MediaUrl : media.ThumbnailUrl;
+                if (!string.IsNullOrWhiteSpace(imageUrl))
+                {
+                    imgHero.Source = new BitmapImage(new Uri(imageUrl));
+                }
+
+                txtStatus.Severity = InfoBarSeverity.Success;
+                txtStatus.Message = "Latest media loaded from Meta Instagram Graph API.";
+            }
+            catch
+            {
+                txtStatus.Severity = InfoBarSeverity.Error;
+                txtStatus.Message = "Failed to load media from Meta API.";
+            }
+        }
+
+        private void OnBoostClicked(object sender, RoutedEventArgs e)
+        {
+            int score;
+
+            try
+            {
+                score = calculate_engagement_score(likes, comments);
+                txtStatus.Severity = InfoBarSeverity.Success;
+                txtStatus.Message = "Engagement score calculated by native C++ code.";
+            }
+            catch (DllNotFoundException)
+            {
+                score = likes + (comments * 3);
+                txtStatus.Severity = InfoBarSeverity.Warning;
+                txtStatus.Message = "Native C++ DLL not found. Used managed fallback.";
+            }
+
+            txtScore.Text = $"{score} likes";
+            likes += 8;
+            comments += 2;
+        }
+
+        [DllImport("AlisaGramNative.dll", CallingConvention = CallingConvention.Cdecl)]
+        private static extern int calculate_engagement_score(int likes, int comments);
+    }
+}

@@ -1,0 +1,149 @@
+<Page
+    x:Class="AliothStarlightNova.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    xmlns:settings="using:CommunityToolkit.WinUI.Controls"
+    NavigationCacheMode="Required">
+
+    <ScrollViewer>
+        <StackPanel Padding="24,20,24,40" Spacing="24" MaxWidth="800">
+
+            <TextBlock Text="Settings" Style="{StaticResource TitleTextBlockStyle}"/>
+
+            <!-- Appearance -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="Appearance" Style="{StaticResource SubtitleTextBlockStyle}"/>
+
+                <!-- Theme -->
+                <settings:SettingsCard Header="App Theme"
+                                   Description="Choose the color theme for the application."
+                                   >
+                    <settings:SettingsCard.HeaderIcon>
+                        <SymbolIcon Symbol="Setting"/>
+                    </settings:SettingsCard.HeaderIcon>
+                    <ComboBox x:Name="ThemeCombo"
+                              SelectionChanged="ThemeCombo_SelectionChanged">
+                        <ComboBoxItem Content="System Default" Tag="Default"/>
+                        <ComboBoxItem Content="Light" Tag="Light"/>
+                        <ComboBoxItem Content="Dark" Tag="Dark"/>
+                    </ComboBox>
+                </settings:SettingsCard>
+
+                <!-- Mica -->
+                <settings:SettingsCard Header="Mica Background"
+                                   Description="Use translucent Mica material for the window background."
+                                   >
+                    <settings:SettingsCard.HeaderIcon>
+                        <SymbolIcon Symbol="Document"/>
+                    </settings:SettingsCard.HeaderIcon>
+                    <muxc:ToggleSwitch x:Name="MicaSwitch"
+                                       Toggled="MicaSwitch_Toggled"/>
+                </settings:SettingsCard>
+            </StackPanel>
+
+            <!-- Startup -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="Startup" Style="{StaticResource SubtitleTextBlockStyle}"/>
+
+                <settings:SettingsCard Header="Start with Windows"
+                                   Description="Automatically launch AliothStarlight Nova when you log in."
+                                   >
+                    <settings:SettingsCard.HeaderIcon>
+                        <SymbolIcon Symbol="Home"/>
+                    </settings:SettingsCard.HeaderIcon>
+                    <muxc:ToggleSwitch x:Name="StartupSwitch"
+                                       Toggled="StartupSwitch_Toggled"/>
+                </settings:SettingsCard>
+
+                <settings:SettingsCard Header="Start Minimized to Tray"
+                                   Description="Hide the window and run in the system tray on startup."
+                                   >
+                    <settings:SettingsCard.HeaderIcon>
+                        <SymbolIcon Symbol="Setting"/>
+                    </settings:SettingsCard.HeaderIcon>
+                    <muxc:ToggleSwitch x:Name="StartMinimizedSwitch"
+                                       Toggled="StartMinimizedSwitch_Toggled"/>
+                </settings:SettingsCard>
+            </StackPanel>
+
+            <!-- Cloud API Keys -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="API Keys" Style="{StaticResource SubtitleTextBlockStyle}"/>
+
+                <settings:SettingsCard Header="Govee API Key"
+                                   Description="Required to control Govee smart lights. Get yours at developer.govee.com."
+                                   >
+                    <settings:SettingsCard.HeaderIcon>
+                        <SymbolIcon Symbol="Link"/>
+                    </settings:SettingsCard.HeaderIcon>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <PasswordBox x:Name="GoveeKeyBox"
+                                     Width="300"
+                                     PlaceholderText="Enter Govee API key…"
+                                     PasswordChanged="GoveeKeyBox_PasswordChanged"/>
+                    </StackPanel>
+                </settings:SettingsCard>
+
+                <settings:SettingsCard Header="Philips Hue Bridge"
+                                   Description="IP address of your Hue Bridge (discovered automatically via mDNS)."
+                                   >
+                    <settings:SettingsCard.HeaderIcon>
+                        <SymbolIcon Symbol="Globe"/>
+                    </settings:SettingsCard.HeaderIcon>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBox x:Name="HueBridgeIpBox"
+                                 Width="180"
+                                 PlaceholderText="192.168.x.x"/>
+                        <Button Content="Link Bridge"
+                                Click="LinkHueBridge_Click"/>
+                    </StackPanel>
+                </settings:SettingsCard>
+            </StackPanel>
+
+            <!-- Plugins -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="Plugins" Style="{StaticResource SubtitleTextBlockStyle}"/>
+
+                <settings:SettingsCard Header="Plugin Directory"
+                                   Description="Location where brand plugins are loaded from."
+                                   >
+                    <settings:SettingsCard.HeaderIcon>
+                        <SymbolIcon Symbol="Folder"/>
+                    </settings:SettingsCard.HeaderIcon>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock x:Name="PluginDirText"
+                                   VerticalAlignment="Center"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <Button Content="Open Folder" Click="OpenPluginDir_Click"/>
+                    </StackPanel>
+                </settings:SettingsCard>
+
+                <ListView x:Name="PluginsList" SelectionMode="None">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <settings:SettingsCard Header="{Binding DisplayName}"
+                                               Description="{Binding BrandId}">
+                                <muxc:ToggleSwitch IsOn="{Binding IsEnabled, Mode=TwoWay}"/>
+                            </settings:SettingsCard>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </StackPanel>
+
+            <!-- About -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="About" Style="{StaticResource SubtitleTextBlockStyle}"/>
+                <settings:SettingsCard Header="AliothStarlight Nova"
+                                   Description="Version 1.0.0 — Unified RGB control for all your devices."
+                                   >
+                    <settings:SettingsCard.HeaderIcon>
+                        <SymbolIcon Symbol="World"/>
+                    </settings:SettingsCard.HeaderIcon>
+                    <HyperlinkButton Content="GitHub" NavigateUri="https://github.com"/>
+                </settings:SettingsCard>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

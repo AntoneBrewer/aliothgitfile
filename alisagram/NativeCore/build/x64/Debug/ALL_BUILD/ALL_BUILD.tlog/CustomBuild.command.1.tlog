@@ -1,0 +1,10 @@
+^C:\USERS\AJBRE\GIT\ALISAGRAM\NATIVECORE\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/ajbre/git/alisagram/NativeCore -BC:/Users/ajbre/git/alisagram/NativeCore/build --check-stamp-file C:/Users/ajbre/git/alisagram/NativeCore/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

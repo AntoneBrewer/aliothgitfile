@@ -1,0 +1,40 @@
+﻿using System.Runtime.InteropServices;
+
+namespace AlisaGram.Views
+{
+    public partial class MainPage : Page
+    {
+        private int likes = 110;
+        private int comments = 12;
+
+        public MainPage()
+        {
+            this.InitializeComponent();
+        }
+
+        private void OnBoostClicked(object sender, RoutedEventArgs e)
+        {
+            int score;
+
+            try
+            {
+                score = calculate_engagement_score(likes, comments);
+                txtStatus.Severity = InfoBarSeverity.Success;
+                txtStatus.Message = "Engagement score calculated by native C++ code.";
+            }
+            catch (DllNotFoundException)
+            {
+                score = likes + (comments * 3);
+                txtStatus.Severity = InfoBarSeverity.Warning;
+                txtStatus.Message = "Native C++ DLL not found. Used managed fallback.";
+            }
+
+            txtScore.Text = $"Engagement score: {score}";
+            likes += 8;
+            comments += 2;
+        }
+
+        [DllImport("AlisaGramNative.dll", CallingConvention = CallingConvention.Cdecl)]
+        private static extern int calculate_engagement_score(int likes, int comments);
+    }
+}

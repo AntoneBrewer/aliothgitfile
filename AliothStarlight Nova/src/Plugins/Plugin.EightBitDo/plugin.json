@@ -1,0 +1,10 @@
+{
+  "brandId": "8bitdo",
+  "displayName": "8BitDo",
+  "version": "1.0.0",
+  "author": "AliothStarlight",
+  "category": "Peripheral",
+  "iconPath": "Assets/8bitdo.png",
+  "assemblyName": "Plugin.EightBitDo",
+  "typeName": "Plugin.EightBitDo.EightBitDoPlugin"
+}

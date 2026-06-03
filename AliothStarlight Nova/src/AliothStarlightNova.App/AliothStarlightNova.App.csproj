@@ -1,0 +1,130 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.22621.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.22621.0</TargetPlatformMinVersion>
+    <AssemblyName>AliothStarlightNova</AssemblyName>
+    <RootNamespace>AliothStarlightNova.App</RootNamespace>
+    <UseWinUI>true</UseWinUI>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <Platforms>x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <!-- MSIX Packaging -->
+    <WindowsPackageType>MSIX</WindowsPackageType>
+    <AppxPackageSigningEnabled>true</AppxPackageSigningEnabled>
+    <AppxPackageSigningTimestampDigestAlgorithm>SHA256</AppxPackageSigningTimestampDigestAlgorithm>
+    <PackageCertificateThumbprint>D4E9049CD8AA358ED764A9DA308BAE090D039E41</PackageCertificateThumbprint>
+    <GenerateAppInstallerFile>false</GenerateAppInstallerFile>
+    <AppxAutoIncrementPackageRevision>true</AppxAutoIncrementPackageRevision>
+    <AppxBundle>Never</AppxBundle>
+    <AppxBundlePlatforms>x64</AppxBundlePlatforms>
+    <AppxSymbolPackageEnabled>false</AppxSymbolPackageEnabled>
+    <GenerateTestArtifacts>true</GenerateTestArtifacts>
+    <HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
+    <EnableMsixTooling>true</EnableMsixTooling>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Platform)' == '' Or '$(Platform)' == 'AnyCPU'">
+    <Platform>x64</Platform>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.ColorPicker" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.Segmented" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" />
+    <PackageReference Include="Microsoft.Web.WebView2" />
+    <PackageReference Include="H.NotifyIcon.WinUI" />
+    <PackageReference Include="System.Formats.Nrbf" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" />
+    <PackageReference Include="Serilog" />
+    <PackageReference Include="Serilog.Extensions.Logging" />
+    <PackageReference Include="Serilog.Sinks.File" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AliothStarlightNova.Core\AliothStarlightNova.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Plugin project references (build-only, no content copying - loaded at runtime) -->
+  <ItemGroup>
+    <ProjectReference Include="..\Plugins\Plugin.Nanoleaf\Plugin.Nanoleaf.csproj" ReferenceOutputAssembly="false" Private="false" ExcludeAssets="all" />
+    <ProjectReference Include="..\Plugins\Plugin.Govee\Plugin.Govee.csproj" ReferenceOutputAssembly="false" Private="false" ExcludeAssets="all" />
+    <ProjectReference Include="..\Plugins\Plugin.PhilipsHue\Plugin.PhilipsHue.csproj" ReferenceOutputAssembly="false" Private="false" ExcludeAssets="all" />
+    <ProjectReference Include="..\Plugins\Plugin.AsRock\Plugin.AsRock.csproj" ReferenceOutputAssembly="false" Private="false" ExcludeAssets="all" />
+    <ProjectReference Include="..\Plugins\Plugin.AsusRog\Plugin.AsusRog.csproj" ReferenceOutputAssembly="false" Private="false" ExcludeAssets="all" />
+    <ProjectReference Include="..\Plugins\Plugin.AsusTuf\Plugin.AsusTuf.csproj" ReferenceOutputAssembly="false" Private="false" ExcludeAssets="all" />
+    <ProjectReference Include="..\Plugins\Plugin.GSkill\Plugin.GSkill.csproj" ReferenceOutputAssembly="false" Private="false" ExcludeAssets="all" />
+    <ProjectReference Include="..\Plugins\Plugin.Corsair\Plugin.Corsair.csproj" ReferenceOutputAssembly="false" Private="false" ExcludeAssets="all" />
+    <ProjectReference Include="..\Plugins\Plugin.Alienware\Plugin.Alienware.csproj" ReferenceOutputAssembly="false" Private="false" ExcludeAssets="all" />
+    <ProjectReference Include="..\Plugins\Plugin.Razer\Plugin.Razer.csproj" ReferenceOutputAssembly="false" Private="false" ExcludeAssets="all" />
+    <ProjectReference Include="..\Plugins\Plugin.EightBitDo\Plugin.EightBitDo.csproj" ReferenceOutputAssembly="false" Private="false" ExcludeAssets="all" />
+    <ProjectReference Include="..\Plugins\Plugin.Fifine\Plugin.Fifine.csproj" ReferenceOutputAssembly="false" Private="false" ExcludeAssets="all" />
+    <ProjectReference Include="..\Plugins\Plugin.Elgato\Plugin.Elgato.csproj" ReferenceOutputAssembly="false" Private="false" ExcludeAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <!-- Copy plugin outputs into Plugins/ subfolder in the package -->
+  <Target Name="CopyPluginsToOutput" AfterTargets="Build">
+    <ItemGroup>
+      <PluginDirs Include="..\Plugins\Plugin.Nanoleaf" PluginName="Plugin.Nanoleaf" />
+      <PluginDirs Include="..\Plugins\Plugin.Govee" PluginName="Plugin.Govee" />
+      <PluginDirs Include="..\Plugins\Plugin.PhilipsHue" PluginName="Plugin.PhilipsHue" />
+      <PluginDirs Include="..\Plugins\Plugin.AsRock" PluginName="Plugin.AsRock" />
+      <PluginDirs Include="..\Plugins\Plugin.AsusRog" PluginName="Plugin.AsusRog" />
+      <PluginDirs Include="..\Plugins\Plugin.AsusTuf" PluginName="Plugin.AsusTuf" />
+      <PluginDirs Include="..\Plugins\Plugin.GSkill" PluginName="Plugin.GSkill" />
+      <PluginDirs Include="..\Plugins\Plugin.Corsair" PluginName="Plugin.Corsair" />
+      <PluginDirs Include="..\Plugins\Plugin.Alienware" PluginName="Plugin.Alienware" />
+      <PluginDirs Include="..\Plugins\Plugin.Razer" PluginName="Plugin.Razer" />
+      <PluginDirs Include="..\Plugins\Plugin.EightBitDo" PluginName="Plugin.EightBitDo" />
+      <PluginDirs Include="..\Plugins\Plugin.Fifine" PluginName="Plugin.Fifine" />
+      <PluginDirs Include="..\Plugins\Plugin.Elgato" PluginName="Plugin.Elgato" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PluginOutputFiles Include="%(PluginDirs.FullPath)\bin\$(Configuration)\$(TargetFramework)\**\*.*"
+                         PluginName="%(PluginDirs.PluginName)"
+                         Condition="'$(Platform)' == '' Or '$(Platform)' == 'AnyCPU'" />
+      <PluginOutputFiles Include="%(PluginDirs.FullPath)\bin\$(Platform)\$(Configuration)\$(TargetFramework)\**\*.*"
+                         PluginName="%(PluginDirs.PluginName)"
+                         Condition="'$(Platform)' != '' And '$(Platform)' != 'AnyCPU'" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(PluginOutputFiles)"
+          DestinationFolder="$(OutputPath)Plugins\%(PluginOutputFiles.PluginName)\%(RecursiveDir)"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+  <!-- Append plugin files to the MSIX package map so they're included in the .msix -->
+  <Target Name="AppendPluginsToPackageMap"
+          AfterTargets="_GeneratePackageMapFile"
+          DependsOnTargets="CopyPluginsToOutput"
+          Condition="'$(GenerateAppxPackageOnBuild)' == 'true'">
+    <ItemGroup>
+      <_PluginPackageFiles Include="$(OutputPath)Plugins\**\*.*" />
+    </ItemGroup>
+    <PropertyGroup>
+      <_PackageMapFile>$(IntermediateOutputPath)package.map.txt</_PackageMapFile>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_PackageMapFile)"
+                     Lines="@(_PluginPackageFiles->'&quot;%(FullPath)&quot; &quot;Plugins\%(RecursiveDir)%(Filename)%(Extension)&quot;')"
+                     Overwrite="false" />
+    <Message Text="Added %(_PluginPackageFiles.Count) plugin files to MSIX package map" Importance="high" />
+  </Target>
+</Project>

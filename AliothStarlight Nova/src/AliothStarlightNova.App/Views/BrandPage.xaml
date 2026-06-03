@@ -1,0 +1,74 @@
+<Page
+    x:Class="AliothStarlightNova.App.Views.BrandPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    xmlns:views="using:AliothStarlightNova.App.Views"
+    Background="Transparent"
+    NavigationCacheMode="Required">
+
+    <Grid RowSpacing="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Brand Header -->
+        <Border Padding="24,20,24,0">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Border Width="40" Height="40" CornerRadius="8"
+                        Background="{ThemeResource AccentFillColorDefaultBrush}">
+                    <FontIcon Glyph="&#xE950;" Foreground="White"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="{x:Bind ViewModel.BrandDisplayName, Mode=OneWay}"
+                                   Style="{StaticResource TitleTextBlockStyle}"/>
+                        <muxc:InfoBadge Value="{x:Bind ViewModel.DeviceCount, Mode=OneWay}"
+                                        VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Text="{x:Bind ViewModel.BrandId, Mode=OneWay}"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               Style="{StaticResource CaptionTextBlockStyle}"/>
+                </StackPanel>
+                <Button Margin="16,0,0,0" VerticalAlignment="Center"
+                        Command="{x:Bind ViewModel.DiscoverCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE72C;" FontSize="14"/>
+                        <TextBlock Text="Discover"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <!-- Tab View -->
+        <muxc:TabView Grid.Row="1"
+                      IsAddTabButtonVisible="False"
+                      TabWidthMode="SizeToContent"
+                      Padding="24,0,24,0"
+                      SelectedIndex="{x:Bind ViewModel.SelectedTabIndex, Mode=TwoWay}">
+
+            <muxc:TabViewItem Header="Devices" IsClosable="False">
+                <muxc:TabViewItem.IconSource>
+                    <muxc:FontIconSource Glyph="&#xE968;"/>
+                </muxc:TabViewItem.IconSource>
+                <views:DevicesTab DataContext="{x:Bind ViewModel}"/>
+            </muxc:TabViewItem>
+
+            <muxc:TabViewItem Header="Scenes" IsClosable="False">
+                <muxc:TabViewItem.IconSource>
+                    <muxc:FontIconSource Glyph="&#xE8F4;"/>
+                </muxc:TabViewItem.IconSource>
+                <views:ScenesTab/>
+            </muxc:TabViewItem>
+
+            <muxc:TabViewItem Header="Sync" IsClosable="False">
+                <muxc:TabViewItem.IconSource>
+                    <muxc:FontIconSource Glyph="&#xE895;"/>
+                </muxc:TabViewItem.IconSource>
+                <views:SyncTab/>
+            </muxc:TabViewItem>
+
+        </muxc:TabView>
+    </Grid>
+</Page>

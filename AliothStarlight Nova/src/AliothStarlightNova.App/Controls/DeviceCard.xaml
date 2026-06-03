@@ -1,0 +1,51 @@
+<UserControl
+    x:Class="AliothStarlightNova.App.Controls.DeviceCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls">
+
+    <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="8"
+            Padding="12"
+            Width="160">
+        <StackPanel Spacing="8">
+            <!-- Color swatch -->
+            <Border x:Name="ColorSwatch"
+                    Height="40" CornerRadius="6"
+                    Background="#FF0000"/>
+
+            <!-- Device icon + name -->
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <FontIcon x:Name="DeviceIcon"
+                          Glyph="&#xE950;"
+                          FontSize="16"
+                          VerticalAlignment="Center"/>
+                <TextBlock x:Name="DeviceName"
+                           Text="Device"
+                           Style="{StaticResource BodyTextBlockStyle}"
+                           TextTrimming="CharacterEllipsis"
+                           VerticalAlignment="Center"
+                           MaxWidth="100"/>
+            </StackPanel>
+
+            <!-- Status badge -->
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <Ellipse x:Name="StatusDot"
+                         Width="8" Height="8"
+                         Fill="Gray"
+                         VerticalAlignment="Center"/>
+                <TextBlock x:Name="StatusText"
+                           Text="Offline"
+                           Style="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+            </StackPanel>
+
+            <!-- Power toggle -->
+            <muxc:ToggleSwitch x:Name="PowerSwitch"
+                               Header="Power"
+                               Toggled="PowerSwitch_Toggled"/>
+        </StackPanel>
+    </Border>
+</UserControl>

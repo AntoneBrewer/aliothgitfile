@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^try \\{ Get-EventLog -LogName Application -Newest 200 \\| Where-Object \\{ \\$_\\.Source -match 'Application Error\\|\\.NET Runtime\\|Windows Error Reporting' \\} \\| Select-Object -First 20 TimeGenerated, Source, EntryType, Message \\| Format-List \\} catch \\{ \\$_ \\| Out-String \\}$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

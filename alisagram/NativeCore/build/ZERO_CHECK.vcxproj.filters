@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\ajbre\git\alisagram\NativeCore\build\CMakeFiles\f3ff11511edcba8ad00bc8b71e27f0e6\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{96152940-2563-3F60-A9B2-C2FD80BDC52F}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet --version)",
+      "Bash(dotnet --list-sdks)",
+      "Bash(python -c \"import sys,json; data=json.load\\(sys.stdin\\); print\\(data[0][''text''][:8000]\\)\")",
+      "Bash(node -e \"const fs=require\\(''fs''\\); const d=JSON.parse\\(fs.readFileSync\\(''C:/Users/ajbre/.claude/projects/C--Users-ajbre-git-AliothStarlight-Nova/a10dea8a-4d7e-48f2-93e4-d636f464ea54/tool-results/toolu_01LzmTtRwFcEp9BeGKknwpA7.json'',''utf8''\\)\\); process.stdout.write\\(d[0].text.substring\\(0,12000\\)\\);\")",
+      "Bash(node -e \"const fs=require\\(''fs''\\); const d=JSON.parse\\(fs.readFileSync\\(''C:/Users/ajbre/.claude/projects/C--Users-ajbre-git-AliothStarlight-Nova/a10dea8a-4d7e-48f2-93e4-d636f464ea54/tool-results/toolu_01LzmTtRwFcEp9BeGKknwpA7.json'',''utf8''\\)\\); process.stdout.write\\(d[0].text.substring\\(12000,24000\\)\\);\")",
+      "Bash(node -e \"const fs=require\\(''fs''\\); const d=JSON.parse\\(fs.readFileSync\\(''C:/Users/ajbre/.claude/projects/C--Users-ajbre-git-AliothStarlight-Nova/a10dea8a-4d7e-48f2-93e4-d636f464ea54/tool-results/toolu_01LzmTtRwFcEp9BeGKknwpA7.json'',''utf8''\\)\\); process.stdout.write\\(d[0].text.substring\\(24000,36000\\)\\);\")",
+      "Bash(node -e \"const fs=require\\(''fs''\\); const d=JSON.parse\\(fs.readFileSync\\(''C:/Users/ajbre/.claude/projects/C--Users-ajbre-git-AliothStarlight-Nova/a10dea8a-4d7e-48f2-93e4-d636f464ea54/tool-results/toolu_01LzmTtRwFcEp9BeGKknwpA7.json'',''utf8''\\)\\); process.stdout.write\\(d[0].text.substring\\(36000\\)\\);\")",
+      "Bash(dotnet new list)",
+      "Bash(dotnet restore AliothStarlightNova.sln)",
+      "Bash(dotnet restore AliothStarlightNova.sln --source https://api.nuget.org/v3/index.json)",
+      "Bash(dotnet build AliothStarlightNova.sln --configuration Debug --source https://api.nuget.org/v3/index.json -p:Platform=x64)",
+      "Bash(dotnet build AliothStarlightNova.sln --configuration Debug --source https://api.nuget.org/v3/index.json)",
+      "Bash(dotnet nuget locals global-packages --list)",
+      "Bash(dotnet-dump)",
+      "Bash(powershell -Command \"Add-Type -Path ''C:\\\\Users\\\\ajbre\\\\.nuget\\\\packages\\\\openrgb.net\\\\1.1.0\\\\lib\\\\netstandard2.0\\\\OpenRGB.NET.dll''; [System.AppDomain]::CurrentDomain.GetAssemblies\\(\\) | Where-Object {$_GetName\\(\\).Name -eq ''OpenRGB.NET''} | ForEach-Object { $_GetTypes\\(\\) | Select-Object -ExpandProperty FullName } | Sort-Object | head -40\")",
+      "Bash(powershell -Command \"[System.Reflection.Assembly]::LoadFile\\(''C:\\\\Users\\\\ajbre\\\\.nuget\\\\packages\\\\openrgb.net\\\\1.1.0\\\\lib\\\\netstandard2.0\\\\OpenRGB.NET.dll''\\).GetTypes\\(\\) | Select-Object -ExpandProperty FullName | Sort-Object\")",
+      "Bash(powershell -Command \"[System.Reflection.Assembly]::LoadFile\\(''C:\\\\Users\\\\ajbre\\\\.nuget\\\\packages\\\\openrgb.net\\\\1.1.0\\\\lib\\\\netstandard2.0\\\\OpenRGB.NET.dll''\\) | Out-Null; [OpenRGB.NET.OpenRGBClient].GetMethods\\(\\) | Where-Object {-not $_.IsSpecialName} | Select-Object Name, @{N=''Params'';E={$_.GetParameters\\(\\) | ForEach-Object {$_.ParameterType.Name + '' '' + $_.Name} | Join-String -Separator '', ''}} | Format-Table -AutoSize\")",
+      "Bash(powershell -File:*)",
+      "Bash(powershell -Command \":*)",
+      "Bash(powershell -ExecutionPolicy Bypass -File \"C:\\\\Users\\\\ajbre\\\\git\\\\AliothStarlight Nova\\\\inspect-openrgb.ps1\")"
+    ]
+  }
+}

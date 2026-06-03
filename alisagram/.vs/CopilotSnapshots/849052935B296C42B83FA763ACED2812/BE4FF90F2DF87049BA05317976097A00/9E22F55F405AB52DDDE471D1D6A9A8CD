@@ -1,0 +1,85 @@
+﻿using System.Text.Json;
+
+namespace AlisaGram.Services;
+
+public sealed class MetaInstagramClient
+{
+    private static readonly HttpClient HttpClient = new();
+
+    public async Task<MetaMediaItem?> GetLatestMediaAsync(string accessToken, CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(accessToken))
+        {
+            return null;
+        }
+
+        var requestUri = $"https://graph.instagram.com/me/media?fields=id,caption,media_url,media_type,thumbnail_url,username,timestamp&limit=1&access_token={Uri.EscapeDataString(accessToken)}";
+
+        using var response = await HttpClient.GetAsync(requestUri, cancellationToken);
+        if (!response.IsSuccessStatusCode)
+        {
+            return null;
+        }
+
+        await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
+        using var json = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
+
+        if (!json.RootElement.TryGetProperty("data", out var data) || data.ValueKind != JsonValueKind.Array || data.GetArrayLength() == 0)
+        {
+            return null;
+        }
+
+        var media = data[0];
+
+        return new MetaMediaItem(
+            media.TryGetProperty("id", out var id) ? id.GetString() : null,
+            media.TryGetProperty("username", out var username) ? username.GetString() : null,
+            media.TryGetProperty("caption", out var caption) ? caption.GetString() : null,
+            media.TryGetProperty("media_url", out var mediaUrl) ? mediaUrl.GetString() : null,
+            media.TryGetProperty("thumbnail_url", out var thumbUrl) ? thumbUrl.GetString() : null,
+            media.TryGetProperty("media_type", out var mediaType) ? mediaType.GetString() : null);
+    }
+
+    public async Task<MetaAccountItem?> GetFirstAccountAsync(string accessToken, CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(accessToken))
+        {
+            return null;
+        }
+
+        var requestUri = $"https://graph.facebook.com/v23.0/me/accounts?fields=id,name,category&limit=1&access_token={Uri.EscapeDataString(accessToken)}";
+
+        using var response = await HttpClient.GetAsync(requestUri, cancellationToken);
+        if (!response.IsSuccessStatusCode)
+        {
+            return null;
+        }
+
+        await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
+        using var json = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
+
+        if (!json.RootElement.TryGetProperty("data", out var data) || data.ValueKind != JsonValueKind.Array || data.GetArrayLength() == 0)
+        {
+            return null;
+        }
+
+        var account = data[0];
+        return new MetaAccountItem(
+            account.TryGetProperty("id", out var id) ? id.GetString() : null,
+            account.TryGetProperty("name", out var name) ? name.GetString() : null,
+            account.TryGetProperty("category", out var category) ? category.GetString() : null);
+    }
+}
+
+public sealed record MetaMediaItem(
+    string? Id,
+    string? Username,
+    string? Caption,
+    string? MediaUrl,
+    string? ThumbnailUrl,
+    string? MediaType);
+
+public sealed record MetaAccountItem(
+    string? Id,
+    string? Name,
+    string? Category);
