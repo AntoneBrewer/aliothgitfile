@@ -1,0 +1,1459 @@
+# yaml-language-server: $schema=https://aka.ms/configuration-dsc-schema/0.2
+# Gaming PC Setup — installs launchers, tools, runtimes, and applies
+# a comprehensive set of registry performance tweaks.
+#
+# Run with:
+#   winget configure gaming-setup.dsc.yaml --accept-configuration-agreements
+#
+# REBOOT REQUIRED after apply for all tweaks to take effect.
+#
+# NOTES:
+#  - HAGS requires NVIDIA RTX 20xx+ or AMD RX 5000+ with latest driver
+#  - GlobalTimerResolutionRequests applies to Windows 11 only
+#  - PowerThrottlingOff requires Windows 10 1709+
+#  - SysMain/WSearch disable is most beneficial on HDD systems
+#  - Read each section header before applying to understand the trade-offs
+
+properties:
+  configurationVersion: 0.2.0
+  assertions:
+    - resource: Microsoft.Windows.Developer/OsVersion
+      directives:
+        description: Require Windows 10 1903 or later
+        allowPrerelease: true
+      settings:
+        MinVersion: "10.0.18362"
+
+  resources:
+
+    # =========================================================
+    # GAME LAUNCHERS
+    # =========================================================
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: steam
+      directives:
+        description: Steam
+      settings:
+        id: Valve.Steam
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: epicgames
+      directives:
+        description: Epic Games Launcher
+      settings:
+        id: EpicGames.EpicGamesLauncher
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: gog
+      directives:
+        description: GOG Galaxy
+      settings:
+        id: GOG.Galaxy
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: ea
+      directives:
+        description: EA App
+      settings:
+        id: ElectronicArts.EADesktop
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: ubisoft
+      directives:
+        description: Ubisoft Connect
+      settings:
+        id: Ubisoft.Connect
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: battlenet
+      directives:
+        description: Battle.net
+      settings:
+        id: Blizzard.BattleNet
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: playnite
+      directives:
+        description: Playnite (unified game library)
+      settings:
+        id: Playnite.Playnite
+        source: winget
+
+    # =========================================================
+    # COMMUNICATION
+    # =========================================================
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: discord
+      directives:
+        description: Discord
+      settings:
+        id: Discord.Discord
+        source: winget
+
+    # =========================================================
+    # GPU / HARDWARE MONITORING
+    # =========================================================
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: msiafterburner
+      directives:
+        description: MSI Afterburner
+      settings:
+        id: Guru3D.Afterburner
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: rtss
+      directives:
+        description: RivaTuner Statistics Server (frame limiter + OSD)
+      settings:
+        id: Guru3D.RTSS
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: hwinfo
+      directives:
+        description: HWiNFO (hardware sensor monitoring)
+      settings:
+        id: REALiX.HWiNFO
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: cpuz
+      directives:
+        description: CPU-Z
+      settings:
+        id: CPUID.CPU-Z
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: gpuz
+      directives:
+        description: GPU-Z
+      settings:
+        id: TechPowerUp.GPU-Z
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: crystaldiskinfo
+      directives:
+        description: CrystalDiskInfo
+      settings:
+        id: CrystalDewWorld.CrystalDiskInfo
+        source: winget
+
+    # =========================================================
+    # STREAMING / CAPTURE
+    # =========================================================
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: obs
+      directives:
+        description: OBS Studio
+      settings:
+        id: OBSProject.OBSStudio
+        source: winget
+
+    # =========================================================
+    # RUNTIMES & REDISTRIBUTABLES
+    # =========================================================
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: directx
+      directives:
+        description: DirectX End-User Runtime
+      settings:
+        id: Microsoft.DirectX
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: vcredist-x64
+      directives:
+        description: Visual C++ Redistributable 2015-2022 (x64)
+      settings:
+        id: Microsoft.VCRedist.2015+.x64
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: vcredist-x86
+      directives:
+        description: Visual C++ Redistributable 2015-2022 (x86)
+      settings:
+        id: Microsoft.VCRedist.2015+.x86
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: dotnet8
+      directives:
+        description: .NET 8 Runtime
+      settings:
+        id: Microsoft.DotNet.Runtime.8
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: xna
+      directives:
+        description: XNA Framework Redistributable 4.0
+      settings:
+        id: Microsoft.XNARedist
+        source: winget
+
+    # =========================================================
+    # UTILITIES
+    # =========================================================
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: 7zip
+      directives:
+        description: 7-Zip
+      settings:
+        id: 7zip.7zip
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: vlc
+      directives:
+        description: VLC Media Player
+      settings:
+        id: VideoLAN.VLC
+        source: winget
+
+    # =========================================================
+    # PERIPHERAL SOFTWARE
+    # =========================================================
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: logitech-ghub
+      directives:
+        description: Logitech G HUB (mouse, keyboard, headset)
+      settings:
+        id: Logitech.GHUB
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: razer-synapse
+      directives:
+        description: Razer Synapse 3 (mouse, keyboard, headset)
+      settings:
+        id: RazerInc.RazerSynapse3
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: steelseries-gg
+      directives:
+        description: SteelSeries GG (mouse, keyboard, headset)
+      settings:
+        id: SteelSeries.GG
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: corsair-icue
+      directives:
+        description: Corsair iCUE 4 (RGB, mouse, keyboard, headset)
+      settings:
+        id: Corsair.iCUE.4
+        source: winget
+
+    # =========================================================
+    # AI TOOLS
+    # Local model runners + AI desktop clients. GPU-accelerated
+    # inference (Ollama, LM Studio) benefits from the HAGS and
+    # MMCSS tweaks applied in the registry section below.
+    # =========================================================
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: ollama
+      directives:
+        description: Ollama — run LLMs locally (llama3, mistral, gemma…)
+      settings:
+        id: Ollama.Ollama
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: lmstudio
+      directives:
+        description: LM Studio — GUI for local LLM inference + model manager
+      settings:
+        id: LMStudio.LMStudio
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: claude-desktop
+      directives:
+        description: Claude desktop app (Anthropic)
+      settings:
+        id: Anthropic.Claude
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: chatgpt-desktop
+      directives:
+        description: ChatGPT desktop app (OpenAI)
+      settings:
+        id: OpenAI.ChatGPT
+        source: winget
+
+    # =========================================================
+    # DRIVERS
+    # These tools auto-detect your hardware and download the
+    # correct driver versions. Comment out the GPU tool that
+    # does not match your card (NVIDIA or AMD), but keep Intel
+    # DSA — it covers chipset, LAN, Wi-Fi, Bluetooth, and
+    # Thunderbolt regardless of your GPU brand.
+    # =========================================================
+
+    # --- GPU drivers (keep only the one that matches your GPU) ---
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: nvidia-gfe
+      directives:
+        description: NVIDIA GeForce Experience — GPU driver manager (NVIDIA GPUs only)
+      settings:
+        id: NVIDIA.GeForce.Experience
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: amd-adrenalin
+      directives:
+        description: AMD Software Adrenalin Edition — GPU driver manager (AMD GPUs only)
+      settings:
+        id: AMD.AdrenalinEdition
+        source: winget
+
+    # --- Intel platform drivers (works on all Intel-CPU systems) ---
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: intel-dsa
+      directives:
+        description: Intel Driver & Support Assistant — chipset, LAN, Wi-Fi, BT, Thunderbolt
+      settings:
+        id: Intel.IntelDriverAndSupportAssistant
+        source: winget
+
+    # =========================================================
+    # =========================================================
+    #  REGISTRY TWEAKS — BEGIN
+    # =========================================================
+    # =========================================================
+
+    # ---------------------------------------------------------
+    # [1] GAME MODE
+    # Windows Game Mode reallocates CPU/GPU resources to the
+    # foreground game and suspends background Windows Update
+    # activity while a game is running.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-gamemode-auto
+      directives:
+        description: Enable Game Mode auto-activation
+      settings:
+        Key: HKCU:\SOFTWARE\Microsoft\GameBar
+        ValueName: AllowAutoGameMode
+        ValueData: ["1"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-gamemode-enabled
+      directives:
+        description: Enable Game Mode
+      settings:
+        Key: HKCU:\SOFTWARE\Microsoft\GameBar
+        ValueName: AutoGameModeEnabled
+        ValueData: ["1"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [2] GAME DVR / XBOX CAPTURE
+    # Background recording injects a capture hook into every
+    # game, causing frame-time spikes and stutter. Disabling
+    # it is one of the most impactful single tweaks on Windows.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-gamedvr-enabled
+      directives:
+        description: Disable Game DVR background recording
+      settings:
+        Key: HKCU:\System\GameConfigStore
+        ValueName: GameDVR_Enabled
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-gamedvr-fse-mode
+      directives:
+        description: Game DVR FSE — use exclusive fullscreen
+      settings:
+        Key: HKCU:\System\GameConfigStore
+        ValueName: GameDVR_FSEBehaviorMode
+        ValueData: ["2"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-gamedvr-fse-behavior
+      directives:
+        description: Game DVR FSE behavior override
+      settings:
+        Key: HKCU:\System\GameConfigStore
+        ValueName: GameDVR_FSEBehavior
+        ValueData: ["2"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-gamedvr-honor-fse
+      directives:
+        description: Honor per-app FSE behavior flag
+      settings:
+        Key: HKCU:\System\GameConfigStore
+        ValueName: GameDVR_HonorUserFSEBehaviorMode
+        ValueData: ["1"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-gamedvr-efse
+      directives:
+        description: Disable EFSE feature flags
+      settings:
+        Key: HKCU:\System\GameConfigStore
+        ValueName: GameDVR_EFSEFeatureFlags
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-gamedvr-dxgi-honor
+      directives:
+        description: DXGI fullscreen compatibility with Game DVR off
+      settings:
+        Key: HKCU:\System\GameConfigStore
+        ValueName: GameDVR_DXGIHonorFSEWindowsCompatible
+        ValueData: ["1"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-appcapture-disabled
+      directives:
+        description: Disable Xbox app background capture
+      settings:
+        Key: HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR
+        ValueName: AppCaptureEnabled
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-gamedvr-policy
+      directives:
+        description: Policy — disable AllowGameDVR
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\PolicyManager\default\ApplicationManagement\AllowGameDVR
+        ValueName: value
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [3] XBOX GAME BAR
+    # Suppresses the overlay panel and tip UI. Note: Xbox Game
+    # Pass and Xbox Live features still function without it.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-gamebar-startup-panel
+      directives:
+        description: Disable Game Bar startup panel
+      settings:
+        Key: HKCU:\SOFTWARE\Microsoft\GameBar
+        ValueName: ShowStartupPanel
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-gamebar-nexus
+      directives:
+        description: Disable Nexus/widget button in Game Bar
+      settings:
+        Key: HKCU:\SOFTWARE\Microsoft\GameBar
+        ValueName: UseNexusForGameBarEnabled
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-gamebar-tip-index
+      directives:
+        description: Suppress Game Bar tip nags
+      settings:
+        Key: HKCU:\SOFTWARE\Microsoft\GameBar
+        ValueName: GamePanelStartupTipIndex
+        ValueData: ["3"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [4] GPU & DISPLAY
+    # HAGS offloads GPU work scheduling from CPU to the GPU's
+    # hardware scheduler, cutting render latency by ~1-3 ms.
+    # DpiMapIommuContiguous improves IOMMU mapping for the GPU.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-hags
+      directives:
+        description: Enable Hardware-Accelerated GPU Scheduling (HAGS)
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDrivers
+        ValueName: HwSchMode
+        ValueData: ["2"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-gpu-iommu-contiguous
+      directives:
+        description: IOMMU contiguous GPU memory mapping
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDrivers
+        ValueName: DpiMapIommuContiguous
+        ValueData: ["1"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [5] CPU / PROCESS PRIORITY
+    # Win32PrioritySeparation=38 (0x26): short, variable quantum
+    # intervals with a 3× boost for the foreground process.
+    # This is the classic gaming priority tweak — the foreground
+    # game gets far more CPU slices than background tasks.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-priority-separation
+      directives:
+        description: Foreground process priority boost (Win32PrioritySeparation=38)
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Control\PriorityControl
+        ValueName: Win32PrioritySeparation
+        ValueData: ["38"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [6] POWER THROTTLING
+    # Windows 10 1709+ introduced "power throttling" which
+    # reduces CPU frequency for background processes. Turning it
+    # off prevents Windows from throttling your game if it ever
+    # misclassifies it as a background workload.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-power-throttle-off
+      directives:
+        description: Disable CPU power throttling globally
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling
+        ValueName: PowerThrottlingOff
+        ValueData: ["1"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [7] KERNEL TIMER RESOLUTION (Windows 11 only)
+    # Allows any application to globally raise the system timer
+    # resolution to 0.5 ms. Game engines that call
+    # timeBeginPeriod() benefit system-wide instead of just
+    # within their own process.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-global-timer-resolution
+      directives:
+        description: Allow apps to set global timer resolution (Win11)
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\kernel
+        ValueName: GlobalTimerResolutionRequests
+        ValueData: ["1"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [8] MMCSS — GAMES TASK
+    # The Multimedia Class Scheduler promotes threads registered
+    # under the "Games" category to high scheduling priority and
+    # gives them elevated GPU scheduling weight.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-mmcss-network-throttle
+      directives:
+        description: Disable MMCSS network throttling
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile
+        ValueName: NetworkThrottlingIndex
+        ValueData: ["4294967295"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mmcss-responsiveness
+      directives:
+        description: MMCSS SystemResponsiveness 0 — full priority to multimedia
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile
+        ValueName: SystemResponsiveness
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mmcss-games-affinity
+      directives:
+        description: MMCSS Games — CPU affinity 0 (all cores)
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games
+        ValueName: Affinity
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mmcss-games-background
+      directives:
+        description: MMCSS Games — not background-only
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games
+        ValueName: Background Only
+        ValueData: ["False"]
+        ValueType: String
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mmcss-games-clockrate
+      directives:
+        description: MMCSS Games — clock rate 10000 (1 ms resolution)
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games
+        ValueName: Clock Rate
+        ValueData: ["10000"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mmcss-games-gpupriority
+      directives:
+        description: MMCSS Games — GPU priority 8 (highest)
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games
+        ValueName: GPU Priority
+        ValueData: ["8"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mmcss-games-priority
+      directives:
+        description: MMCSS Games — CPU priority 6
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games
+        ValueName: Priority
+        ValueData: ["6"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mmcss-games-scheduling
+      directives:
+        description: MMCSS Games — scheduling category High
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games
+        ValueName: Scheduling Category
+        ValueData: ["High"]
+        ValueType: String
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mmcss-games-sfio
+      directives:
+        description: MMCSS Games — SFIO priority High
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games
+        ValueName: SFIO Priority
+        ValueData: ["High"]
+        ValueType: String
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [9] MMCSS — PRO AUDIO TASK
+    # Audio processing shares MMCSS with games. Keeping Pro Audio
+    # at high priority prevents audio dropouts / crackling when
+    # the game is CPU-heavy, particularly with Discord/voice chat.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-mmcss-proaudio-affinity
+      directives:
+        description: MMCSS Pro Audio — CPU affinity 0
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Pro Audio
+        ValueName: Affinity
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mmcss-proaudio-background
+      directives:
+        description: MMCSS Pro Audio — not background-only
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Pro Audio
+        ValueName: Background Only
+        ValueData: ["False"]
+        ValueType: String
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mmcss-proaudio-clockrate
+      directives:
+        description: MMCSS Pro Audio — clock rate 10000
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Pro Audio
+        ValueName: Clock Rate
+        ValueData: ["10000"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mmcss-proaudio-gpupriority
+      directives:
+        description: MMCSS Pro Audio — GPU priority 8
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Pro Audio
+        ValueName: GPU Priority
+        ValueData: ["8"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mmcss-proaudio-priority
+      directives:
+        description: MMCSS Pro Audio — CPU priority 6
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Pro Audio
+        ValueName: Priority
+        ValueData: ["6"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mmcss-proaudio-scheduling
+      directives:
+        description: MMCSS Pro Audio — scheduling category High
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Pro Audio
+        ValueName: Scheduling Category
+        ValueData: ["High"]
+        ValueType: String
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mmcss-proaudio-sfio
+      directives:
+        description: MMCSS Pro Audio — SFIO priority High
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Pro Audio
+        ValueName: SFIO Priority
+        ValueData: ["High"]
+        ValueType: String
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [10] MEMORY MANAGEMENT
+    # DisablePagingExecutive: keeps kernel and driver code in RAM.
+    # LargeSystemCache=0: reserves RAM for applications, not the
+    #   file system cache (default for workstations anyway).
+    # ClearPageFileAtShutdown=0: skip zeroing pagefile on shutdown
+    #   (security feature; 0 = faster shutdowns).
+    # IoPageLockLimit: raises the cap on pages that can be locked
+    #   for DMA/IO — reduces copy overhead for GPU uploads.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-mem-paging-exec
+      directives:
+        description: Keep kernel/drivers in RAM (DisablePagingExecutive)
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management
+        ValueName: DisablePagingExecutive
+        ValueData: ["1"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mem-large-cache
+      directives:
+        description: LargeSystemCache 0 — favour app RAM over file cache
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management
+        ValueName: LargeSystemCache
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mem-clear-pagefile
+      directives:
+        description: Skip pagefile zero-fill on shutdown (faster reboots)
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management
+        ValueName: ClearPageFileAtShutdown
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mem-io-page-lock
+      directives:
+        description: Raise IO page lock limit to 64 MB (reduces DMA copy overhead)
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management
+        ValueName: IoPageLockLimit
+        ValueData: ["67108864"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [11] PREFETCHER / SUPERFETCH
+    # EnablePrefetcher=0 disables launch prefetching — generally
+    # only useful on HDDs. On NVMe, 0 is safe and reduces minor
+    # background disk activity. EnableSuperfetch=0 mirrors the
+    # SysMain service disable below.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-prefetch-disable
+      directives:
+        description: Disable Prefetcher (SSD/NVMe systems)
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\PrefetchParameters
+        ValueName: EnablePrefetcher
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-superfetch-disable
+      directives:
+        description: Disable SuperFetch via PrefetchParameters
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\PrefetchParameters
+        ValueName: EnableSuperfetch
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [12] NTFS & FILE SYSTEM
+    # LastAccessUpdate: every file read writes a timestamp — on
+    #   busy game asset directories this can cause thousands of
+    #   unnecessary write ops per second. Disabling it is safe.
+    # 8dot3NameCreation: Windows generates legacy 8.3 short names
+    #   (e.g. PROGRA~1) for every new file. Games create many
+    #   files; disabling this cuts NTFS metadata overhead.
+    # NtfsMemoryUsage=2: use more paged pool for NTFS metadata.
+    # DisableDeleteNotification=0: keep TRIM enabled on SSDs.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-ntfs-last-access
+      directives:
+        description: Disable NTFS last-access timestamp updates
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem
+        ValueName: NtfsDisableLastAccessUpdate
+        ValueData: ["1"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-ntfs-8dot3
+      directives:
+        description: Disable 8.3 short filename generation
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem
+        ValueName: NtfsDisable8dot3NameCreation
+        ValueData: ["1"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-ntfs-memory-usage
+      directives:
+        description: Increase NTFS paged-pool memory allocation
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem
+        ValueName: NtfsMemoryUsage
+        ValueData: ["2"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-ntfs-trim-enabled
+      directives:
+        description: Ensure TRIM/delete notification is enabled for SSDs
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem
+        ValueName: DisableDeleteNotification
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [13] NETWORK — TCP LATENCY
+    # TcpAckFrequency=1: send ACKs immediately, not batched at
+    #   200 ms (Nagle-style). Most impactful tweak for online games.
+    # TCPNoDelay=1: disable Nagle's algorithm globally.
+    # TcpTimedWaitDelay=30: release closed sockets faster (default
+    #   is 240 s), freeing ports for game reconnects.
+    # MaxUserPort=65534: allow Windows to use nearly all ephemeral
+    #   ports — prevents port exhaustion in matchmaking.
+    # DefaultTTL=64: standard Linux/console TTL, avoids some
+    #   router quirks that prefer TTL=64 over Windows default 128.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-tcp-ack-frequency
+      directives:
+        description: Disable TCP ACK batching (TcpAckFrequency=1)
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters
+        ValueName: TcpAckFrequency
+        ValueData: ["1"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-tcp-nodelay
+      directives:
+        description: Disable Nagle's algorithm (TCPNoDelay=1)
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters
+        ValueName: TCPNoDelay
+        ValueData: ["1"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-tcp-timed-wait
+      directives:
+        description: Reduce TIME_WAIT socket hold to 30 s (default 240 s)
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters
+        ValueName: TcpTimedWaitDelay
+        ValueData: ["30"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-tcp-max-user-port
+      directives:
+        description: Expand ephemeral port range to 65534
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters
+        ValueName: MaxUserPort
+        ValueData: ["65534"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-tcp-ttl
+      directives:
+        description: Set default IP TTL to 64
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters
+        ValueName: DefaultTTL
+        ValueData: ["64"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-tcp-max-free-tcbs
+      directives:
+        description: Increase max free TCP control blocks
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters
+        ValueName: MaxFreeTcbs
+        ValueData: ["65535"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-tcp-hash-table
+      directives:
+        description: Enlarge TCP hash table for faster socket lookups
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters
+        ValueName: MaxHashTableSize
+        ValueData: ["65536"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-lanman-irp-stack
+      directives:
+        description: Increase LanmanServer IRP stack size (LAN perf)
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters
+        ValueName: IRPStackSize
+        ValueData: ["20"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-lanman-size
+      directives:
+        description: LanmanServer size 3 — maximize for LAN throughput
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters
+        ValueName: Size
+        ValueData: ["3"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [14] MOUSE & INPUT
+    # MouseSpeed/Threshold1/Threshold2=0 disables the "Enhance
+    # pointer precision" acceleration curve entirely, giving
+    # pure 1:1 sensor-to-cursor tracking — essential for FPS.
+    # MouseDataQueueSize raises the driver's input buffer so
+    # bursts of fast movements aren't dropped under CPU load.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-mouse-speed
+      directives:
+        description: Disable mouse pointer acceleration — speed
+      settings:
+        Key: HKCU:\Control Panel\Mouse
+        ValueName: MouseSpeed
+        ValueData: ["0"]
+        ValueType: String
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mouse-threshold1
+      directives:
+        description: Disable mouse pointer acceleration — threshold 1
+      settings:
+        Key: HKCU:\Control Panel\Mouse
+        ValueName: MouseThreshold1
+        ValueData: ["0"]
+        ValueType: String
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mouse-threshold2
+      directives:
+        description: Disable mouse pointer acceleration — threshold 2
+      settings:
+        Key: HKCU:\Control Panel\Mouse
+        ValueName: MouseThreshold2
+        ValueData: ["0"]
+        ValueType: String
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-mouse-queue-size
+      directives:
+        description: Increase mouse driver input buffer to 16 packets
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Services\Mouclass\Parameters
+        ValueName: MouseDataQueueSize
+        ValueData: ["16"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [15] KEYBOARD INPUT
+    # KeyboardDelay=0: shortest hardware repeat delay (~250 ms).
+    # KeyboardSpeed=31: fastest hardware repeat rate (~30 chars/s).
+    # Matters in games that use held-key input (menu navigation,
+    # chat, strategy game hotkeys).
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-keyboard-delay
+      directives:
+        description: Minimum keyboard repeat delay
+      settings:
+        Key: HKCU:\Control Panel\Keyboard
+        ValueName: KeyboardDelay
+        ValueData: ["0"]
+        ValueType: String
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-keyboard-speed
+      directives:
+        description: Maximum keyboard repeat rate
+      settings:
+        Key: HKCU:\Control Panel\Keyboard
+        ValueName: KeyboardSpeed
+        ValueData: ["31"]
+        ValueType: String
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [16] USB SELECTIVE SUSPEND
+    # Windows parks USB devices (mice, keyboards, headsets) to
+    # save power. On a gaming PC this can cause the first input
+    # event after idle to arrive late. Disabling it keeps all
+    # USB devices always powered.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-usb-suspend
+      directives:
+        description: Disable USB selective suspend
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Services\USB
+        ValueName: DisableSelectiveSuspend
+        ValueData: ["1"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [17] DWM — DESKTOP WINDOW MANAGER
+    # Aero Peek and thumbnail hibernation use GPU memory for
+    # stored surface copies. Disabling frees a small but
+    # consistent amount of VRAM and GPU bandwidth.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-dwm-aero-peek
+      directives:
+        description: Disable Aero Peek (taskbar thumbnail live preview)
+      settings:
+        Key: HKCU:\Software\Microsoft\Windows\DWM
+        ValueName: EnableAeroPeek
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-dwm-hibernate-thumbnails
+      directives:
+        description: Disable thumbnail hibernation in DWM
+      settings:
+        Key: HKCU:\Software\Microsoft\Windows\DWM
+        ValueName: AlwaysHibernateThumbnails
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [18] VISUAL EFFECTS & ANIMATIONS
+    # VisualFXSetting=3 sets "Adjust for best performance" —
+    # turns off shadows, animations, and transparency in one key.
+    # MinAnimate=0 disables the minimize/restore window animation
+    # which adds 200–300 ms of perceived latency when alt-tabbing.
+    # TaskbarAnimations=0 stops the taskbar slide-in on show/hide.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-visual-fx
+      directives:
+        description: Visual effects — best performance (all animations off)
+      settings:
+        Key: HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects
+        ValueName: VisualFXSetting
+        ValueData: ["3"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-min-animate
+      directives:
+        description: Disable minimize/restore window animation
+      settings:
+        Key: HKCU:\Control Panel\Desktop\WindowMetrics
+        ValueName: MinAnimate
+        ValueData: ["0"]
+        ValueType: String
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-taskbar-animations
+      directives:
+        description: Disable taskbar slide animations
+      settings:
+        Key: HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced
+        ValueName: TaskbarAnimations
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [19] EXPLORER STARTUP DELAY
+    # By default Explorer delays auto-starting shell extensions
+    # and tray apps by ~10 s after logon. Zero means they start
+    # immediately — desktop is ready faster after boot/reboot.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-explorer-startup-delay
+      directives:
+        description: Remove Explorer shell startup delay
+      settings:
+        Key: HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Serialize
+        ValueName: StartupDelayInMSec
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [20] SHUTDOWN & HUNG-PROCESS TIMEOUTS
+    # WaitToKillServiceTimeout: how long Windows waits for system
+    #   services to stop on shutdown (default 5000 ms → 2000 ms).
+    # WaitToKillAppTimeout: same for user-mode apps.
+    # HungAppTimeout: how quickly a non-responding app is flagged.
+    # AutoEndTasks: automatically kill hung tasks instead of
+    #   waiting for user input — prevents stuck shutdown screens.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-kill-service-timeout
+      directives:
+        description: Reduce service shutdown wait to 2 s (system-wide)
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Control
+        ValueName: WaitToKillServiceTimeout
+        ValueData: ["2000"]
+        ValueType: String
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-autoendt
+      directives:
+        description: Auto-kill hung tasks on shutdown
+      settings:
+        Key: HKCU:\Control Panel\Desktop
+        ValueName: AutoEndTasks
+        ValueData: ["1"]
+        ValueType: String
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-wait-kill-app
+      directives:
+        description: Reduce app shutdown wait to 2 s
+      settings:
+        Key: HKCU:\Control Panel\Desktop
+        ValueName: WaitToKillAppTimeout
+        ValueData: ["2000"]
+        ValueType: String
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-hung-app-timeout
+      directives:
+        description: Reduce hung-app detection to 2 s
+      settings:
+        Key: HKCU:\Control Panel\Desktop
+        ValueName: HungAppTimeout
+        ValueData: ["2000"]
+        ValueType: String
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [21] BACKGROUND APPS
+    # Prevents UWP/Store apps from running in the background and
+    # consuming CPU/RAM while games are active.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-bg-apps-global
+      directives:
+        description: Disable all background app activity globally (user)
+      settings:
+        Key: HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications
+        ValueName: GlobalUserDisabled
+        ValueData: ["1"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-bg-apps-policy
+      directives:
+        description: Policy — block apps from running in background
+      settings:
+        Key: HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy
+        ValueName: LetAppsRunInBackground
+        ValueData: ["2"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [22] SEARCH / CORTANA
+    # Disables Bing web results in Start Search and Cortana
+    # consent prompts — both trigger background network calls
+    # that add latency to every Start menu search.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-search-bing
+      directives:
+        description: Disable Bing web results in Start Search
+      settings:
+        Key: HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Search
+        ValueName: BingSearchEnabled
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-cortana-consent
+      directives:
+        description: Revoke Cortana consent / disable Cortana
+      settings:
+        Key: HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Search
+        ValueName: CortanaConsent
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [23] TELEMETRY & DIAGNOSTICS
+    # DiagTrack ("Connected User Experiences and Telemetry") runs
+    # continuously, compresses usage data, and uploads it — this
+    # consumes CPU, disk, and network bandwidth at random times.
+    # Setting Start=4 disables the service at next boot.
+    # dmwappushservice: WAP Push routing helper for telemetry.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-telemetry-policy
+      directives:
+        description: Set telemetry to security-only level (AllowTelemetry=0)
+      settings:
+        Key: HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection
+        ValueName: AllowTelemetry
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-telemetry-dc
+      directives:
+        description: Set DataCollection telemetry to 0 (security only)
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection
+        ValueName: AllowTelemetry
+        ValueData: ["0"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-svc-diagtrack
+      directives:
+        description: Disable DiagTrack (Connected User Experiences) service
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Services\DiagTrack
+        ValueName: Start
+        ValueData: ["4"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-svc-dmwappush
+      directives:
+        description: Disable dmwappushservice (WAP push / telemetry helper)
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Services\dmwappushservice
+        ValueName: Start
+        ValueData: ["4"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [24] WINDOWS SEARCH INDEXER
+    # The indexer performs continuous background I/O to keep its
+    # database current. On systems with games installed on the
+    # same drive this can cause random disk spikes mid-game.
+    # Disable if you don't rely on Start Search for file lookup.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-svc-wsearch
+      directives:
+        description: Disable Windows Search indexer service
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Services\WSearch
+        ValueName: Start
+        ValueData: ["4"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [25] SYSMAIN (SUPERFETCH)
+    # Proactively loads apps into RAM based on usage patterns.
+    # On NVMe drives this provides negligible benefit; on HDDs it
+    # competes with game asset streaming for disk bandwidth.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-svc-sysmain
+      directives:
+        description: Disable SysMain (Superfetch) service
+      settings:
+        Key: HKLM:\SYSTEM\CurrentControlSet\Services\SysMain
+        ValueName: Start
+        ValueData: ["4"]
+        ValueType: Dword
+        Ensure: Present
+
+    # ---------------------------------------------------------
+    # [26] WINDOWS ERROR REPORTING
+    # WER hooks every crashing process to collect and upload a
+    # dump — on game crashes this can freeze the desktop for
+    # 5–30 s while the dump is written. Disabling it means
+    # crashes dismiss instantly with no stall.
+    # ---------------------------------------------------------
+
+    - resource: PSDscResources/Registry
+      id: reg-wer-disabled
+      directives:
+        description: Disable Windows Error Reporting
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting
+        ValueName: Disabled
+        ValueData: ["1"]
+        ValueType: Dword
+        Ensure: Present
+
+    - resource: PSDscResources/Registry
+      id: reg-wer-dont-show-ui
+      directives:
+        description: Suppress WER crash dialog UI
+      settings:
+        Key: HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting
+        ValueName: DontShowUI
+        ValueData: ["1"]
+        ValueType: Dword
+        Ensure: Present
